@@ -6,6 +6,13 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 Releases are produced by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages on `main`.
 
+## [0.0.4](https://github.com/lucasmailland/orchester/compare/v0.0.3...v0.0.4) (2026-11-28)
+
+
+### Fixed
+
+* **deploy:** pass the new audit and admin variables to the containers ([#136](https://github.com/lucasmailland/orchester/issues/136)) ([2aab0a6](https://github.com/lucasmailland/orchester/commit/2aab0a6209b81b8dbe47297db7f4be47fbe434ea))
+
 ## [0.0.3](https://github.com/lucasmailland/orchester/compare/v0.0.2...v0.0.3) (2026-11-24)
 
 
