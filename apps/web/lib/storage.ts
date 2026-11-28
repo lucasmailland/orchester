@@ -322,13 +322,15 @@ class S3Storage implements Storage {
     const re = /<Key>([^<]*)<\/Key>/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(xml)) !== null) {
-      // Des-escapa las entidades XML básicas que S3 puede emitir.
+      // Unescape the basic XML entities S3 emits. `&amp;` goes last: first, it
+      // would turn "&amp;lt;" (the literal text "&lt;") into "&lt;" and the
+      // next step into "<", i.e. a key that does not exist.
       const raw = (m[1] ?? "")
-        .replace(/&amp;/g, "&")
         .replace(/&lt;/g, "<")
         .replace(/&gt;/g, ">")
         .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'");
+        .replace(/&apos;/g, "'")
+        .replace(/&amp;/g, "&");
       if (raw) keys.push(raw);
     }
     return keys;
