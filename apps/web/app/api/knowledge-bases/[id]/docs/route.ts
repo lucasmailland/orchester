@@ -9,6 +9,7 @@ import { safeLogError } from "@/lib/safe-log";
 import { parseBody } from "@/lib/validation";
 import { embed } from "@/lib/embeddings";
 import { chunkText, extractTextFromBuffer, isParsable } from "@/lib/chunking";
+import { htmlToPlainText } from "@/lib/integrations/html-text";
 import { readBodyCapped, safeFetch } from "@/lib/net-guard";
 
 /** Largest document the URL source downloads. */
@@ -147,13 +148,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       if (upstreamCT.startsWith("application/pdf") || upstreamCT.includes("officedocument")) {
         text = await extractTextFromBuffer(buf, upstreamCT.split(";")[0]!);
       } else {
-        const raw = buf.toString("utf8");
-        text = raw
-          .replace(/<script[\s\S]*?<\/script>/gi, "")
-          .replace(/<style[\s\S]*?<\/style>/gi, "")
-          .replace(/<[^>]+>/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
+        text = htmlToPlainText(buf.toString("utf8"));
       }
     } else if (payload.source === "file" && fileBuffer) {
       const ct = detectedFileType ?? "application/octet-stream";
