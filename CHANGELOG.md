@@ -6,6 +6,14 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 Releases are produced by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages on `main`.
 
+## [0.0.5](https://github.com/lucasmailland/orchester/compare/v0.0.4...v0.0.5) (2026-11-28)
+
+
+### Fixed
+
+* **knowledge:** strip HTML in one linear pass ([#140](https://github.com/lucasmailland/orchester/issues/140)) ([17bc318](https://github.com/lucasmailland/orchester/commit/17bc3188a133050c6b7b4c7f5d33ef6c7f2600ea))
+* **storage:** unescape &amp; last when listing S3 keys ([#138](https://github.com/lucasmailland/orchester/issues/138)) ([2b1d33f](https://github.com/lucasmailland/orchester/commit/2b1d33f9b5cefe97e26716c714a91ca1f5c88af8))
+
 ## [0.0.4](https://github.com/lucasmailland/orchester/compare/v0.0.3...v0.0.4) (2026-11-28)
 
 
