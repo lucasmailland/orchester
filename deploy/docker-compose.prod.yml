@@ -114,6 +114,21 @@ services:
       # Production defaults to invite-only: RLS is off in the single-tenant deploy,
       # so open signup would let anyone create a workspace next to yours.
       SIGNUP_MODE: ${SIGNUP_MODE:-invite}
+      # System admins: comma-separated emails, each with a verified email.
+      # Empty = no system admins.
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      # Comma-separated hostnames or IP literals the SSRF guard lets through
+      # (lib/net-guard.ts). Empty = no exceptions. Same value as `worker`.
+      NET_GUARD_ALLOWED_HOSTS: ${NET_GUARD_ALLOWED_HOSTS:-}
+      # ISO-8601 UTC instant (with Z) at which migration 0072 was applied and no
+      # old web/worker instance was left. Permanent: never unset it afterwards.
+      # Same value as `worker`. See docs/RUNBOOK.md.
+      AUDIT_V2_SINCE: ${AUDIT_V2_SINCE:-}
+      # Transitional compatibility flags: set to "1" only while migrating
+      # callers, then unset.
+      TELEGRAM_ALLOW_UNSIGNED: ${TELEGRAM_ALLOW_UNSIGNED:-}
+      FLOW_WEBHOOK_ALLOW_GET: ${FLOW_WEBHOOK_ALLOW_GET:-}
+      FLOW_WEBHOOK_LEGACY_SIGNATURE: ${FLOW_WEBHOOK_LEGACY_SIGNATURE:-}
       NEXT_PUBLIC_APP_URL: https://${DOMAIN}
       ENCRYPTION_SECRET: ${ENCRYPTION_SECRET:?set ENCRYPTION_SECRET in .env}
       # HMAC secret for signed cookies + signed export URLs. lib/cookies.ts
@@ -193,6 +208,13 @@ services:
       ENCRYPTION_SECRET: ${ENCRYPTION_SECRET:?set ENCRYPTION_SECRET in .env}
       # JOB_GDPR_EXPORT signs download URLs with this secret — required.
       COOKIE_SIGNING_SECRET: ${COOKIE_SIGNING_SECRET:?set COOKIE_SIGNING_SECRET in .env}
+      # Same values as `web`: flows run here, so the SSRF guard applies here too,
+      # and the daily audit-chain verification runs here.
+      NET_GUARD_ALLOWED_HOSTS: ${NET_GUARD_ALLOWED_HOSTS:-}
+      AUDIT_V2_SINCE: ${AUDIT_V2_SINCE:-}
+      # Days of audit log kept before retention trims it. Empty = 365. The
+      # database refuses to trim anything newer than 30 days.
+      RETENTION_AUDIT_DAYS: ${RETENTION_AUDIT_DAYS:-}
       STORAGE_DRIVER: s3
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
